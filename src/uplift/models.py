@@ -2,12 +2,12 @@
 
 Four families, spanning the standard taxonomy:
 
-* **S-learner**  - one model on ``[X, t]``; uplift = p(y|X,t=1) - p(y|X,t=0).
-* **T-learner**  - separate treated/control outcome models; uplift = mu1 - mu0.
-* **X-learner**  - Kunzel et al. (2019); imputes individual effects then models
+* **S-learner**: one model on ``[X, t]``; uplift = p(y|X,t=1) - p(y|X,t=0).
+* **T-learner**: separate treated/control outcome models; uplift = mu1 - mu0.
+* **X-learner**: Kunzel et al. (2019); imputes individual effects then models
   them, blended by propensity. Strong when treatment groups are imbalanced
   (exactly the Criteo case: ~85% treated).
-* **Class transformation** - Jaskowski & Jaroszewicz (2012); reverts the label
+* **Class transformation**: Jaskowski & Jaroszewicz (2012); reverts the label
   so a single classifier estimates uplift directly.
 
 Base learners are pluggable (LightGBM, XGBoost, gradient-boosted trees, or
@@ -22,9 +22,7 @@ import numpy as np
 import pandas as pd
 
 
-# --------------------------------------------------------------------------- #
 # Base-learner factories
-# --------------------------------------------------------------------------- #
 def build_classifier(kind: str = "lgbm", random_state: int = 42, **overrides):
     """Return an unfitted sklearn-compatible probabilistic classifier."""
     kind = kind.lower()
@@ -117,9 +115,7 @@ def _mask(a) -> np.ndarray:
     return np.asarray(a).ravel()
 
 
-# --------------------------------------------------------------------------- #
 # Estimators
-# --------------------------------------------------------------------------- #
 class BaseUpliftModel(ABC):
     """Common interface: ``fit(X, y, t)`` then ``predict_uplift(X)``."""
 

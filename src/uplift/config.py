@@ -9,9 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# --------------------------------------------------------------------------- #
 # Paths
-# --------------------------------------------------------------------------- #
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -26,9 +24,7 @@ SAMPLE_FILENAME = "criteo_sample.parquet"
 # Public Criteo AI Lab uplift dataset (v2.1). ~290 MB compressed, ~13.9M rows.
 CRITEO_URL = "http://go.criteo.net/criteo-research-uplift-v2.1.csv.gz"
 
-# --------------------------------------------------------------------------- #
 # Dataset schema
-# --------------------------------------------------------------------------- #
 FEATURES = [f"f{i}" for i in range(12)]  # f0 .. f11, dense anonymised floats
 TREATMENT_COL = "treatment"              # 1 = targeted by campaign, 0 = control
 EXPOSURE_COL = "exposure"                # 1 = actually saw the ad (a mediator)

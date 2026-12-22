@@ -47,7 +47,7 @@ def main() -> None:
 
     if args.use_raw:
         # Load the full file with memory-efficient dtypes, then let the pipeline
-        # take a *stratified* subsample (cfg.n_rows) - unbiased, unlike reading
+        # take a *stratified* subsample (cfg.n_rows), which is unbiased, unlike reading
         # the first N rows of a possibly-ordered file.
         dtypes = {f: "float32" for f in config.FEATURES}
         for c in (config.TREATMENT_COL, config.EXPOSURE_COL,
@@ -83,7 +83,7 @@ def main() -> None:
     calib = evaluation.uplift_calibration(
         result.y_test, result.t_test, result.predictions[best]
     )
-    ax = evaluation.plot_calibration(calib, title=f"Uplift calibration - {best}")
+    ax = evaluation.plot_calibration(calib, title=f"Uplift calibration: {best}")
     ax.figure.savefig(config.FIGURES_DIR / "calibration.png", dpi=120, bbox_inches="tight")
     plt.close(ax.figure)
 
