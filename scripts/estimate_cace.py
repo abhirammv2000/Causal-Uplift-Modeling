@@ -37,13 +37,13 @@ def main() -> None:
 
     print(f"Rows: {len(df):,}   outcome: {args.outcome!r}\n")
     print(f"First stage (exposure rate among the assigned): {res.itt_d:6.3f}")
-    print(f"ITT  - effect of being targeted:                {res.itt_y:+7.4f}")
-    print(f"CACE - effect on the exposed (compliers):       {res.cace:+7.4f}"
+    print(f"ITT, effect of being targeted:                 {res.itt_y:+7.4f}")
+    print(f"CACE, effect on the exposed (compliers):       {res.cace:+7.4f}"
           f"   95% CI [{res.lo:+.4f}, {res.hi:+.4f}]")
     print(
         "\nThe ITT is diluted by everyone targeted but never shown the ad. The CACE\n"
         "rescales by the compliance rate to recover the effect on users the ad\n"
-        "actually reached - identified by the Wald estimator (assignment as an\n"
+        "actually reached. It is identified by the Wald estimator (assignment as an\n"
         "instrument for exposure), valid under one-sided non-compliance."
     )
 

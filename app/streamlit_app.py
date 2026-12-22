@@ -40,8 +40,8 @@ def _train(outcome: str, base_learner: str):
 st.title("Uplift Targeting & ROI Explorer")
 st.caption(
     "Who should we treat? Ranking by **incremental** conversions, not raw "
-    "propensity. Trained on the committed synthetic Criteo-like sample - the "
-    "methodology is identical on the full real dataset."
+    "propensity. Trained on the committed synthetic Criteo-like sample. The "
+    "method is the same on the full real dataset."
 )
 
 with st.sidebar:
@@ -93,7 +93,7 @@ st.dataframe(result.metrics.round(4))
 st.info(
     f"At ${value:.2f}/conversion and ${cost:.2f}/treatment, **{model_name}** is "
     f"most profitable targeting the top **{decision.best_fraction:.0%}** of users "
-    f" - earning **${decision.uplift_over_treat_all:,.0f}** more than treating "
+    f", earning **${decision.uplift_over_treat_all:,.0f}** more than treating "
     f"everyone. Profit is read off the uplift curve, estimated from the "
     f"randomized treated/control arms."
 )
